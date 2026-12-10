@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {"name":"core-dev","generator":"Ninja","binaryDir":"${sourceDir}/build/core-dev","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","REMOTEDESK_BUILD_DESKTOP":"OFF","BUILD_TESTING":"ON"}},
+    {"name":"windows-dev","generator":"Ninja","binaryDir":"${sourceDir}/build/windows-dev","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","REMOTEDESK_BUILD_DESKTOP":"ON","BUILD_TESTING":"ON"}},
+    {"name":"m1-dev","generator":"Ninja","binaryDir":"${sourceDir}/build/m1-dev","cacheVariables":{"CMAKE_BUILD_TYPE":"Debug","REMOTEDESK_BUILD_DESKTOP":"OFF","REMOTEDESK_BUILD_M1_SPIKE":"ON","BUILD_TESTING":"ON"}}
+  ],
+  "buildPresets": [{"name":"core-dev","configurePreset":"core-dev"},{"name":"windows-dev","configurePreset":"windows-dev"},{"name":"m1-dev","configurePreset":"m1-dev"}],
+  "testPresets": [{"name":"core-dev","configurePreset":"core-dev","output":{"outputOnFailure":true}},{"name":"windows-dev","configurePreset":"windows-dev","output":{"outputOnFailure":true}},{"name":"m1-dev","configurePreset":"m1-dev","output":{"outputOnFailure":true}}]
+}

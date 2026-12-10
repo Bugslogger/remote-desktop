@@ -1,0 +1,32 @@
+# Local relay harness only. No services are started by validation or CI.
+name: remotedesk-relay-dev
+services:
+  coturn:
+    image: ${TURN_IMAGE:?Set a reviewed coturn image pinned by sha256 digest}
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 1.0
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=16m"]
+    volumes:
+      - type: bind
+        source: ${TURN_CONFIG_PATH:?Supply a private absolute path to a populated coturn config}
+        target: /etc/coturn/turnserver.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${TURN_TLS_DIR:?Supply a private directory with cert.pem and privkey.pem}
+        target: /run/relay-tls
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:3478:3478/udp"
+      - "127.0.0.1:3478:3478/tcp"
+      - "127.0.0.1:5349:5349/tcp"
+      - "127.0.0.1:49160-49200:49160-49200/udp"

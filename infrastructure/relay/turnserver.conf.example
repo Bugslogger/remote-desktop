@@ -1,0 +1,41 @@
+# Incomplete template: NOT a working deployment or populated secret config.
+# Copy outside version control, set the reviewed realm/public-IP configuration,
+# and add static-auth-secret=<strong random shared key> to that private copy only.
+listening-port=3478
+tls-listening-port=5349
+min-port=49160
+max-port=49200
+realm=relay.invalid
+use-auth-secret
+fingerprint
+no-cli
+no-multicast-peers
+no-tcp-relay
+no-tlsv1
+no-tlsv1_1
+cert=/run/relay-tls/cert.pem
+pkey=/run/relay-tls/privkey.pem
+user-quota=2
+total-quota=40
+max-bps=1048576
+bps-capacity=20971520
+max-allocate-lifetime=300
+stale-nonce=60
+pidfile=/tmp/turnserver.pid
+log-file=stdout
+simple-log
+# Block relay access to local infrastructure/metadata/private peers. Firewall
+# egress restrictions and environment-specific IPv6/NAT rules remain required.
+denied-peer-ip=0.0.0.0-0.255.255.255
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=100.64.0.0-100.127.255.255
+denied-peer-ip=127.0.0.0-127.255.255.255
+denied-peer-ip=169.254.0.0-169.254.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+denied-peer-ip=224.0.0.0-255.255.255.255
+denied-peer-ip=::
+denied-peer-ip=::1
+denied-peer-ip=fc00::-fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+denied-peer-ip=fe80::-febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+denied-peer-ip=ff00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff

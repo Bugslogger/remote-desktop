@@ -1,0 +1,29 @@
+name: Foundation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+  native-core:
+    runs-on: windows-2022
+    strategy:
+      matrix:
+        preset: [core-dev, m1-dev]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          . ./scripts/enter-dev.ps1
+          cmake --preset ${{ matrix.preset }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build --preset ${{ matrix.preset }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --preset ${{ matrix.preset }}
+          exit $LASTEXITCODE

@@ -1,0 +1,6 @@
+find_package(Qt6 6.8.3 EXACT REQUIRED COMPONENTS Quick QuickControls2)
+qt_standard_project_setup(REQUIRES 6.8)
+qt_add_executable(remotedesk src/main.cpp)
+qt_add_qml_module(remotedesk URI RemoteDesk VERSION 1.0 QML_FILES Main.qml)
+target_link_libraries(remotedesk PRIVATE Qt6::Quick Qt6::QuickControls2 remotedesk_core)
+target_compile_features(remotedesk PRIVATE cxx_std_20)

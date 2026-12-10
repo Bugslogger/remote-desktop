@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: RemoteDesk M0 health surface
+  version: 0.1.0
+  description: Development skeleton only. Enrollment, authentication and WebSocket APIs are not implemented.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /health/live:
+    get:
+      operationId: liveness
+      responses:
+        '200':
+          description: Process is serving requests. Does not imply session readiness.
+  /health/ready:
+    get:
+      operationId: readiness
+      responses:
+        '503':
+          description: Dependencies and authentication are not initialized in M0.
