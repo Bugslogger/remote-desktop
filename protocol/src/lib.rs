@@ -1,6 +1,7 @@
 //! Initial strict session-request contract. Not an authentication boundary.
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
+pub mod request_guard;
 
 pub const MAX_SIGNAL_BYTES: usize = 64 * 1024;
 

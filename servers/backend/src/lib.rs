@@ -1,5 +1,6 @@
 use axum::{http::StatusCode, routing::get, Router};
 pub mod relay;
+pub mod security;
 
 pub fn router() -> Router {
     Router::new()

@@ -123,6 +123,20 @@ int main(int argc, char** argv) {
         CHECK(f.input.hasPressedInput());
         f.sink.available = true; CHECK(f.input.releaseAll()); CHECK(!f.input.hasPressedInput());
         CHECK(f.send(Key{31, false, true}, 3) == InputResult::NotReady);
+    } else if (test == "adversarial") {
+        Fixture f;
+        for (std::uint64_t i = 1; i <= 4096; ++i) {
+            const auto result = f.send(Move{{std::numeric_limits<double>::quiet_NaN(), 0.5}}, i);
+            CHECK(result == InputResult::Invalid);
+            CHECK(f.sink.calls == 0); CHECK(!f.input.hasPressedInput());
+        }
+        CHECK(f.send(Key{30, true, true}, 4097) == InputResult::Accepted);
+        for (Tick now = 5; now < 33; ++now) {
+            CHECK(f.send(Move{{0.5, 0.5}}, 4097 + now, now) == InputResult::Accepted);
+        }
+        // A busy input channel must not act as an authenticated liveness refresh.
+        CHECK(f.send(Move{{0.5, 0.5}}, 5000, 33) == InputResult::Unauthorized);
+        CHECK(!f.input.hasPressedInput()); CHECK(f.sink.ups == 1);
     } else if (test == "bounds") {
         Fixture f;
         CHECK(f.send(Key{0, false, true}, 1) == InputResult::Invalid);

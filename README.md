@@ -20,6 +20,9 @@ Qt configure is blocked by the missing Qt development package, so the shell is u
 
 ## Build and check
 
+See the [Windows build and test guide](docs/build-and-test.md) for prerequisites,
+step-by-step commands, output locations and troubleshooting.
+
 Install MSVC C++ Build Tools + Windows SDK, CMake >=3.20 and Ninja. Rust is pinned in
 rust-toolchain.toml. Qt 6.8.3 MSVC x64 is required only for the shell; see docs/toolchains.md.
 In PowerShell from the repository root:
