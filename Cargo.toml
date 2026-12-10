@@ -17,3 +17,4 @@ tower = { version = "=0.5.2", features = ["util"] }
 hmac = "=0.12.1"
 sha1 = "=0.10.6"
 base64 = "=0.22.1"
+zeroize = "=1.9.0"

@@ -6,6 +6,7 @@ use serde::Serialize;
 use sha1::Sha1;
 use std::{fmt, net::IpAddr};
 use uuid::Uuid;
+use zeroize::{Zeroize, Zeroizing};
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum RelayError {
@@ -119,9 +120,15 @@ impl fmt::Debug for TurnCredentials {
         f.write_str("TurnCredentials([redacted])")
     }
 }
+impl Drop for TurnCredentials {
+    fn drop(&mut self) {
+        self.credential.zeroize();
+        self.username.zeroize();
+    }
+}
 
 pub struct TurnIssuer {
-    secret: Vec<u8>,
+    secret: Zeroizing<Vec<u8>>,
     endpoints: Vec<TurnEndpoint>,
     ttl_seconds: u64,
 }
@@ -139,6 +146,7 @@ impl TurnIssuer {
         endpoints: Vec<TurnEndpoint>,
         ttl_seconds: u64,
     ) -> Result<Self, RelayError> {
+        let secret = Zeroizing::new(secret);
         if !(32..=256).contains(&secret.len())
             || secret.windows(2).all(|pair| pair[0] == pair[1])
             || !(30..=600).contains(&ttl_seconds)
